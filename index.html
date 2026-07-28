@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPT Academy – English Learning Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-900: #0a1628; --blue-800: #0d2147; --blue-700: #1a3a6e; --blue-600: #1e50a2;
+  --blue-500: #2563eb; --blue-400: #3b82f6; --blue-300: #60a5fa; --blue-200: #bfdbfe;
+  --blue-100: #dbeafe; --white: #ffffff; --gray-50: #f8fafc;
+  --gold: #f59e0b; --green: #10b981; --red: #ef4444;
+  --radius: 16px; --shadow: 0 8px 32px rgba(30,80,162,0.18); --shadow-lg: 0 16px 64px rgba(30,80,162,0.28);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:var(--gray-50);color:var(--blue-900);min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex;flex-direction:column}
+
+/* ===== LANDING ===== */
+#screen-landing{background:linear-gradient(135deg,var(--blue-900) 0%,var(--blue-700) 50%,var(--blue-500) 100%);align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+#screen-landing::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(59,130,246,0.25) 0%,transparent 60%),radial-gradient(ellipse at 80% 20%,rgba(96,165,250,0.15) 0%,transparent 50%)}
+.particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.particle{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,0.35);animation:float linear infinite}
+@keyframes float{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.landing-content{position:relative;z-index:1;padding:0 20px;max-width:900px;margin:0 auto}
+.logo-badge{display:inline-flex;align-items:center;gap:14px;background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.2);border-radius:60px;padding:12px 28px;margin-bottom:36px;animation:fadeDown 0.8s ease both}
+.logo-icon{width:52px;height:52px;background:var(--white);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--blue-600);font-family:'Montserrat',sans-serif;letter-spacing:-1px;box-shadow:0 4px 16px rgba(0,0,0,0.2)}
+.logo-text{color:var(--white);font-family:'Montserrat',sans-serif;text-align:left}
+.logo-text span:first-child{display:block;font-size:20px;font-weight:900;letter-spacing:2px}
+.logo-text span:last-child{display:block;font-size:11px;font-weight:600;opacity:0.75;letter-spacing:3px;text-transform:uppercase}
+h1.hero-title{font-family:'Montserrat',sans-serif;font-size:clamp(2.4rem,6vw,4.5rem);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:20px;animation:fadeDown 0.8s 0.15s ease both}
+h1.hero-title em{font-style:normal;color:var(--blue-300)}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.25rem);color:rgba(255,255,255,0.8);max-width:560px;margin:0 auto 40px;line-height:1.6;animation:fadeDown 0.8s 0.3s ease both}
+.hero-stats{display:flex;gap:32px;justify-content:center;margin-bottom:40px;animation:fadeDown 0.8s 0.45s ease both}
+.stat{color:var(--white)}
+.stat strong{display:block;font-size:2rem;font-weight:900;font-family:'Montserrat',sans-serif;color:var(--blue-300)}
+.stat span{font-size:0.8rem;opacity:0.7;text-transform:uppercase;letter-spacing:1px}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:48px;animation:fadeDown 0.8s 0.6s ease both}
+.btn-enter{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--blue-400),var(--blue-500));color:var(--white);font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:1px;padding:18px 48px;border-radius:60px;border:none;cursor:pointer;box-shadow:0 8px 32px rgba(59,130,246,0.5);transition:all 0.3s;animation:pulse-ring 2s 1.5s ease infinite}
+.btn-enter:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 16px 48px rgba(59,130,246,0.6)}
+.btn-mascota{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.12);backdrop-filter:blur(12px);color:var(--white);font-family:'Montserrat',sans-serif;font-size:1rem;font-weight:700;padding:16px 32px;border-radius:60px;border:2px solid rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s}
+.btn-mascota:hover{background:rgba(255,255,255,0.22);transform:translateY(-2px)}
+@keyframes pulse-ring{0%,100%{box-shadow:0 8px 32px rgba(59,130,246,0.5),0 0 0 0 rgba(59,130,246,0.4)}50%{box-shadow:0 8px 32px rgba(59,130,246,0.5),0 0 0 12px rgba(59,130,246,0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ===== MASCOTA INTRO MODAL ===== */
+.mascota-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,0.92);backdrop-filter:blur(10px);z-index:2000;align-items:center;justify-content:center;padding:20px}
+.mascota-overlay.open{display:flex}
+.mascota-box{background:linear-gradient(135deg,var(--blue-900),var(--blue-800));border-radius:24px;width:100%;max-width:700px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,0.6);animation:modalIn 0.4s cubic-bezier(0.34,1.56,0.64,1) both;position:relative;border:1px solid rgba(255,255,255,0.1)}
+.mascota-header{background:linear-gradient(135deg,var(--blue-600),var(--blue-400));padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+.mascota-header h3{font-family:'Montserrat',sans-serif;font-weight:900;color:var(--white);font-size:1rem;letter-spacing:1px}
+.mascota-close-btn{background:rgba(255,255,255,0.2);border:none;color:var(--white);width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.mascota-close-btn:hover{background:rgba(255,255,255,0.35);transform:rotate(90deg)}
+.mascota-stage{padding:32px 28px;display:flex;flex-direction:column;align-items:center;gap:24px}
+
+/* SVG Mascota */
+.mascota-svg-wrap{position:relative;width:160px;height:180px}
+.mascota-svg-wrap svg{width:100%;height:100%}
+.mascota-bubble{position:absolute;top:-10px;right:-70px;background:var(--white);border-radius:16px 16px 16px 4px;padding:10px 14px;font-family:'Montserrat',sans-serif;font-size:0.78rem;font-weight:700;color:var(--blue-800);max-width:180px;box-shadow:0 4px 16px rgba(0,0,0,0.2);line-height:1.4;opacity:0;transition:opacity 0.4s ease}
+.mascota-bubble.show{opacity:1}
+.mascota-bubble::after{content:'';position:absolute;bottom:10px;left:-8px;width:0;height:0;border-style:solid;border-width:6px 8px 6px 0;border-color:transparent #fff transparent transparent}
+
+.mascota-steps{width:100%;max-width:480px}
+.mascota-step{display:none;text-align:center;animation:fadeDown 0.5s ease}
+.mascota-step.active{display:block}
+.mascota-step h4{font-family:'Montserrat',sans-serif;font-size:1.2rem;font-weight:900;color:var(--white);margin-bottom:8px}
+.mascota-step p{color:rgba(255,255,255,0.75);font-size:0.92rem;line-height:1.6}
+.mascota-step-icon{font-size:2.2rem;margin-bottom:10px;display:block}
+
+.mascota-nav{display:flex;align-items:center;gap:14px;margin-top:8px}
+.mascota-dots{display:flex;gap:6px}
+.mascota-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.25);transition:all 0.3s;cursor:pointer}
+.mascota-dot.active{background:var(--blue-300);transform:scale(1.3)}
+.mascota-nav-btn{padding:10px 24px;border-radius:30px;border:none;font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.2s}
+.mascota-nav-btn.prev{background:rgba(255,255,255,0.1);color:var(--white)}
+.mascota-nav-btn.prev:hover{background:rgba(255,255,255,0.2)}
+.mascota-nav-btn.next{background:linear-gradient(135deg,var(--blue-400),var(--blue-500));color:var(--white);box-shadow:0 4px 14px rgba(37,99,235,0.4)}
+.mascota-nav-btn.next:hover{transform:translateY(-2px)}
+
+/* Mascota body animation */
+@keyframes float-mascota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(0.1)}}
+@keyframes wave-arm{0%,100%{transform:rotate(0deg);transform-origin:top left}50%{transform:rotate(20deg);transform-origin:top left}}
+.mascota-body{animation:float-mascota 3s ease-in-out infinite}
+.mascota-eye-l,.mascota-eye-r{animation:blink 4s ease-in-out infinite}
+.mascota-arm-r{animation:wave-arm 1.2s ease-in-out infinite}
+
+/* ===== TOPBAR ===== */
+.topbar{background:var(--white);box-shadow:0 2px 16px rgba(30,80,162,0.1);padding:14px 32px;display:flex;align-items:center;gap:20px;position:sticky;top:0;z-index:100}
+.topbar-logo{display:flex;align-items:center;gap:12px;cursor:pointer}
+.topbar-logo-icon{width:40px;height:40px;background:var(--blue-600);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:var(--white);font-family:'Montserrat',sans-serif}
+.topbar-logo-name{font-family:'Montserrat',sans-serif;font-size:1.1rem;font-weight:900;color:var(--blue-800)}
+.topbar-logo-name small{display:block;font-size:0.6rem;color:var(--blue-400);letter-spacing:2px;font-weight:700}
+.topbar-search{flex:1;max-width:420px;position:relative}
+.topbar-search input{width:100%;padding:10px 16px 10px 44px;border:2px solid var(--blue-100);border-radius:40px;font-family:'Nunito',sans-serif;font-size:0.95rem;outline:none;transition:border 0.2s;background:var(--gray-50)}
+.topbar-search input:focus{border-color:var(--blue-400);background:var(--white)}
+.topbar-search::before{content:'🔍';position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:16px}
+.progress-pill{margin-left:auto;background:var(--blue-100);color:var(--blue-700);font-weight:700;font-size:0.85rem;padding:6px 16px;border-radius:20px;font-family:'Montserrat',sans-serif}
+
+/* ===== TOPICS ===== */
+#screen-topics{background:var(--gray-50)}
+.topics-header{padding:40px 32px 24px}
+.topics-header h2{font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:var(--blue-800)}
+.topics-header p{color:#64748b;margin-top:6px}
+.category-filters{display:flex;gap:10px;padding:0 32px 24px;flex-wrap:wrap}
+.cat-btn{padding:7px 18px;border-radius:20px;border:2px solid var(--blue-200);background:var(--white);color:var(--blue-600);font-weight:700;font-size:0.82rem;cursor:pointer;transition:all 0.2s;font-family:'Montserrat',sans-serif}
+.cat-btn.active,.cat-btn:hover{background:var(--blue-600);color:var(--white);border-color:var(--blue-600)}
+.topics-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;padding:0 32px 48px}
+.topic-card{background:var(--white);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;cursor:pointer;transition:all 0.3s;border:2px solid transparent;animation:cardIn 0.4s ease both}
+.topic-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--blue-300)}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card-banner{height:90px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;position:relative;overflow:hidden}
+.card-banner-icon{font-size:2.8rem;position:relative;z-index:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.3))}
+.card-banner-num{font-size:3.5rem;font-weight:900;color:rgba(255,255,255,0.15);font-family:'Montserrat',sans-serif;line-height:1}
+.card-body{padding:18px}
+.card-cat{display:inline-block;font-size:0.68rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:12px;background:var(--blue-100);color:var(--blue-600);margin-bottom:8px}
+.card-title{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.02rem;color:var(--blue-900);margin-bottom:7px;line-height:1.3}
+.card-desc{font-size:0.8rem;color:#64748b;line-height:1.5;margin-bottom:14px}
+.card-footer{display:flex;align-items:center;justify-content:space-between}
+.card-pills{display:flex;gap:6px}
+.pill{padding:3px 10px;border-radius:12px;font-size:0.72rem;font-weight:700}
+.pill-blue{background:var(--blue-100);color:var(--blue-700)}
+.pill-green{background:#d1fae5;color:#065f46}
+.card-completed{color:var(--green);font-size:1.2rem}
+
+/* ===== DETAIL ===== */
+#screen-topic{background:var(--gray-50)}
+.detail-topbar{background:var(--white);padding:14px 32px;display:flex;align-items:center;gap:16px;box-shadow:0 2px 16px rgba(30,80,162,0.1);position:sticky;top:0;z-index:100}
+.btn-back{background:var(--blue-100);color:var(--blue-700);border:none;border-radius:10px;padding:8px 18px;font-weight:700;cursor:pointer;font-family:'Nunito',sans-serif;display:flex;align-items:center;gap:6px;transition:all 0.2s}
+.btn-back:hover{background:var(--blue-200)}
+.detail-topbar h2{font-family:'Montserrat',sans-serif;font-weight:900;color:var(--blue-800);font-size:1.1rem}
+.detail-hero{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));padding:48px 32px;color:var(--white)}
+.detail-hero-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:32px}
+.detail-hero-icon{font-size:5rem;flex-shrink:0}
+.detail-hero-text h1{font-family:'Montserrat',sans-serif;font-size:2.2rem;font-weight:900;margin-bottom:10px}
+.detail-hero-text p{opacity:0.85;line-height:1.6;font-size:1.05rem}
+.detail-tabs{background:var(--white);border-bottom:2px solid var(--blue-100);display:flex;padding:0 32px}
+.tab-btn{padding:16px 24px;font-weight:700;font-family:'Montserrat',sans-serif;font-size:0.9rem;border:none;background:none;cursor:pointer;color:#64748b;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s}
+.tab-btn.active{color:var(--blue-600);border-bottom-color:var(--blue-600)}
+.tab-content{display:none;max-width:900px;margin:0 auto;padding:36px 32px}
+.tab-content.active{display:block}
+
+/* ===== EXPLANATION ===== */
+.expl-card{background:var(--white);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:22px;border-left:4px solid var(--blue-400)}
+.expl-card h3{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--blue-800);margin-bottom:14px;font-size:1.1rem}
+.expl-card p{color:#374151;line-height:1.75;font-size:0.93rem}
+.structure-table{width:100%;border-collapse:collapse;margin-top:16px;border-radius:10px;overflow:hidden}
+.structure-table th{background:var(--blue-600);color:var(--white);padding:10px 16px;text-align:left;font-family:'Montserrat',sans-serif;font-size:0.85rem}
+.structure-table td{padding:10px 16px;border-bottom:1px solid var(--blue-100);font-size:0.9rem;color:#374151}
+.structure-table tr:last-child td{border-bottom:none}
+.structure-table tr:nth-child(even) td{background:var(--blue-100)}
+.code-example{background:var(--blue-900);color:var(--blue-200);padding:20px;border-radius:12px;font-family:'Courier New',monospace;font-size:0.9rem;line-height:1.7;margin-top:16px;overflow-x:auto}
+.code-example .hl{color:#f59e0b}.code-example .cm{color:#6b7280;font-style:italic}
+
+/* ===== VIDEO TAB ===== */
+.video-placeholder{background:linear-gradient(135deg,var(--blue-900),var(--blue-700));border-radius:var(--radius);aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--white);cursor:pointer;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);transition:transform 0.3s}
+.video-placeholder:hover{transform:scale(1.01)}
+.video-placeholder::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at center,rgba(59,130,246,0.3) 0%,transparent 70%)}
+.play-btn{width:80px;height:80px;background:rgba(255,255,255,0.2);backdrop-filter:blur(8px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;margin-bottom:20px;border:3px solid rgba(255,255,255,0.4);transition:all 0.3s;position:relative;z-index:1}
+.video-placeholder:hover .play-btn{background:var(--blue-500);transform:scale(1.1)}
+.video-placeholder h3{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.3rem;position:relative;z-index:1}
+.video-placeholder p{opacity:0.75;margin-top:6px;position:relative;z-index:1}
+.video-meta{display:flex;gap:12px;margin-top:16px}
+.video-tag{background:var(--blue-100);color:var(--blue-700);font-size:0.8rem;font-weight:700;padding:5px 14px;border-radius:12px}
+.topic-video-wrapper{border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;box-shadow:var(--shadow-lg)}
+.topic-video-wrapper iframe{width:100%;height:100%;border:none}
+
+/* ===== GAMES LIST ===== */
+.games-intro{margin-bottom:28px}
+.games-intro h3{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.4rem;color:var(--blue-800)}
+.games-intro p{color:#64748b;margin-top:4px}
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.game-card{background:var(--white);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);cursor:pointer;border:2px solid transparent;transition:all 0.3s;text-align:center}
+.game-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--blue-400)}
+.game-icon{font-size:2.8rem;margin-bottom:10px}
+.game-name{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--blue-800);margin-bottom:6px}
+.game-desc{font-size:0.82rem;color:#64748b;line-height:1.5}
+.game-badge{display:inline-block;margin-top:10px;padding:3px 12px;border-radius:12px;font-size:0.75rem;font-weight:700}
+.badge-fun{background:#fef3c7;color:#92400e}
+.badge-challenge{background:#fee2e2;color:#991b1b}
+.badge-creative{background:#d1fae5;color:#065f46}
+.badge-ai{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff}
+
+/* ===== MODAL ===== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(10,22,40,0.85);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal-box{background:var(--white);border-radius:24px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,0.4);animation:modalIn 0.35s cubic-bezier(0.34,1.56,0.64,1) both}
+@keyframes modalIn{from{opacity:0;transform:scale(0.85) translateY(30px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-header{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));padding:24px 28px;color:var(--white);display:flex;align-items:center;justify-content:space-between;border-radius:24px 24px 0 0}
+.modal-header h3{font-family:'Montserrat',sans-serif;font-weight:900;font-size:1.3rem}
+.modal-header p{opacity:0.8;font-size:0.85rem;margin-top:2px}
+.modal-close{background:rgba(255,255,255,0.2);border:none;color:var(--white);width:36px;height:36px;border-radius:50%;font-size:1.2rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(255,255,255,0.35);transform:rotate(90deg)}
+.modal-body{padding:28px}
+
+/* ===== GAME SHARED ===== */
+.score-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.score-display{background:var(--blue-100);border-radius:12px;padding:8px 18px}
+.score-display span{font-family:'Montserrat',sans-serif;font-weight:800;color:var(--blue-700);font-size:1.1rem}
+.lives{font-size:1.3rem;letter-spacing:3px}
+.quiz-question{font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.2rem;color:var(--blue-800);margin-bottom:24px;text-align:center;padding:20px;background:var(--blue-100);border-radius:14px;line-height:1.45}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quiz-opt{padding:14px;border:2px solid var(--blue-200);border-radius:12px;background:var(--white);cursor:pointer;font-weight:700;font-size:0.9rem;transition:all 0.2s;text-align:center}
+.quiz-opt:hover{border-color:var(--blue-500);background:var(--blue-100)}
+.quiz-opt.correct{background:#d1fae5;border-color:var(--green);color:#065f46;animation:bounce 0.4s}
+.quiz-opt.wrong{background:#fee2e2;border-color:var(--red);color:#991b1b;animation:shake 0.4s}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.fill-sentence{font-size:1.15rem;text-align:center;margin-bottom:20px;line-height:2;color:var(--blue-900);background:var(--blue-100);padding:18px;border-radius:12px}
+.fill-blank{display:inline-block;min-width:120px;border-bottom:3px solid var(--blue-500);padding:2px 8px;font-weight:800;color:var(--blue-600)}
+.fill-input{width:100%;padding:12px 16px;border:2px solid var(--blue-200);border-radius:10px;font-size:1rem;font-family:'Nunito',sans-serif;outline:none;transition:border 0.2s;text-align:center}
+.fill-input:focus{border-color:var(--blue-500)}
+.btn-check{width:100%;padding:13px;background:var(--blue-600);color:var(--white);border:none;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;font-family:'Montserrat',sans-serif;margin-top:14px;transition:all 0.2s}
+.btn-check:hover{background:var(--blue-700);transform:translateY(-2px)}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-item{padding:12px 16px;border:2px solid var(--blue-200);border-radius:12px;cursor:pointer;font-weight:700;text-align:center;transition:all 0.2s;background:var(--white)}
+.match-item:hover{border-color:var(--blue-400);background:var(--blue-100)}
+.match-item.selected{border-color:var(--blue-600);background:var(--blue-100)}
+.match-item.matched{border-color:var(--green);background:#d1fae5;color:#065f46;cursor:default}
+.match-item.wrong-match{border-color:var(--red);background:#fee2e2;animation:shake 0.4s}
+.feedback-msg{text-align:center;padding:14px;border-radius:12px;margin-top:16px;font-weight:800;font-size:1rem;display:none}
+.feedback-msg.show{display:block;animation:fadeDown 0.3s ease}
+.feedback-msg.success{background:#d1fae5;color:#065f46}
+.feedback-msg.error{background:#fee2e2;color:#991b1b}
+.scramble-word{font-size:2.5rem;font-weight:900;letter-spacing:10px;text-align:center;color:var(--blue-600);margin:20px 0;font-family:'Montserrat',sans-serif}
+.scramble-hint{text-align:center;color:#64748b;font-size:0.9rem;margin-bottom:16px}
+.timer-display{text-align:center;font-weight:900;font-size:1.8rem;color:var(--blue-500);margin-bottom:14px;font-family:'Montserrat',sans-serif}
+.timer-display.danger{color:var(--red);animation:shake 0.5s infinite}
+.typing-text{background:var(--blue-100);padding:18px;border-radius:12px;font-size:1.1rem;line-height:1.7;margin-bottom:16px;color:var(--blue-900)}
+.typing-area{width:100%;padding:12px;border:2px solid var(--blue-200);border-radius:10px;font-size:1rem;font-family:'Nunito',sans-serif;outline:none;resize:none;transition:border 0.2s}
+.typing-area:focus{border-color:var(--blue-500)}
+.tf-sentence{background:var(--blue-100);border-radius:12px;padding:22px;text-align:center;font-size:1.1rem;font-weight:700;color:var(--blue-800);margin-bottom:22px;border-left:4px solid var(--blue-500)}
+.tf-btns{display:flex;gap:14px;justify-content:center}
+.tf-btn{padding:14px 36px;border:none;border-radius:12px;font-weight:800;font-size:1rem;cursor:pointer;font-family:'Montserrat',sans-serif;transition:all 0.25s}
+.tf-true{background:linear-gradient(135deg,#059669,var(--green));color:var(--white);box-shadow:0 4px 16px rgba(16,185,129,0.35)}
+.tf-false{background:linear-gradient(135deg,#dc2626,var(--red));color:var(--white);box-shadow:0 4px 16px rgba(239,68,68,0.35)}
+.tf-true:hover,.tf-false:hover{transform:translateY(-3px)}
+.wb-display{font-size:2.2rem;font-weight:900;letter-spacing:8px;text-align:center;min-height:55px;color:var(--blue-600);border-bottom:3px solid var(--blue-200);padding-bottom:10px;margin-bottom:20px;font-family:'Montserrat',sans-serif}
+.wb-letters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+.wbl{width:46px;height:46px;background:linear-gradient(135deg,var(--blue-600),var(--blue-400));color:var(--white);border:none;border-radius:10px;font-size:1.2rem;font-weight:800;cursor:pointer;transition:all 0.2s;font-family:'Montserrat',sans-serif}
+.wbl:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 6px 18px rgba(37,99,235,0.4)}
+.wbl:disabled{opacity:0.3;cursor:default;transform:none}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mc{aspect-ratio:1;border-radius:12px;cursor:pointer;background:linear-gradient(135deg,var(--blue-700),var(--blue-500));display:flex;align-items:center;justify-content:center;font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.25);transition:all 0.3s;border:2px solid transparent;user-select:none;text-align:center;padding:4px}
+.mc.flip{background:var(--white);color:var(--blue-800);border-color:var(--blue-400)}
+.mc.done{background:#d1fae5;border-color:var(--green);color:#065f46;cursor:default}
+.mc.bad{background:#fee2e2;border-color:var(--red);animation:shake 0.4s}
+.listen-card{background:linear-gradient(135deg,var(--blue-800),var(--blue-600));border-radius:14px;padding:24px;color:var(--white);text-align:center;margin-bottom:20px}
+.listen-ic{font-size:2.8rem;margin-bottom:10px;display:block}
+.listen-txt{font-size:1rem;font-weight:700;line-height:1.65}
+.conv-target{min-height:140px;background:var(--gray-50);border:2px dashed var(--blue-200);border-radius:12px;padding:12px;margin-bottom:12px}
+.conv-src{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.conv-line{padding:10px 14px;background:var(--white);border:2px solid var(--blue-100);border-radius:10px;cursor:pointer;font-size:0.88rem;font-weight:600;color:var(--blue-800);transition:all 0.2s;text-align:left}
+.conv-line:hover{border-color:var(--blue-400);background:var(--blue-100)}
+.conv-line.used{opacity:0.3;pointer-events:none}
+.conv-placed{padding:10px 14px;background:var(--white);border:1px solid var(--blue-200);border-radius:10px;margin-bottom:5px;font-size:0.88rem;font-weight:600;color:var(--blue-800);display:flex;align-items:center;gap:10px}
+.conv-n{width:24px;height:24px;border-radius:50%;background:var(--blue-600);color:var(--white);font-size:0.7rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.progress-wrap{margin-top:20px}
+.progress-track{height:10px;background:var(--blue-100);border-radius:5px;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--blue-500),var(--blue-300));border-radius:5px;transition:width 0.5s}
+.progress-label{font-size:0.8rem;color:#64748b;margin-top:6px;text-align:right}
+
+/* AI LOADING */
+.ai-loading{text-align:center;padding:40px 20px}
+.ai-spinner{width:48px;height:48px;border:4px solid var(--blue-100);border-top-color:var(--blue-500);border-radius:50%;animation:spin 0.9s linear infinite;margin:0 auto 16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;padding:5px 14px;border-radius:20px;font-size:0.78rem;font-weight:700;margin-bottom:16px}
+
+/* GENERAR MÁS BUTTON */
+.btn-generar-mas{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;border:none;border-radius:14px;font-family:'Montserrat',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;margin-top:16px;box-shadow:0 6px 24px rgba(124,58,237,0.4);transition:all 0.25s;animation:pulse-ring 2s ease infinite}
+.btn-generar-mas:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(124,58,237,0.55)}
+.game-complete-banner{text-align:center;padding:28px 20px;background:linear-gradient(135deg,var(--blue-100),#f0fdf4);border-radius:14px;margin-top:8px}
+.game-complete-banner h3{font-family:'Montserrat',sans-serif;font-size:1.3rem;font-weight:900;color:var(--blue-800);margin-bottom:8px}
+.game-complete-banner p{color:#64748b;font-size:0.9rem;margin-bottom:16px}
+.game-complete-score{font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:900;color:var(--blue-600);margin-bottom:6px}
+
+.confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:9999}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:var(--blue-200);border-radius:3px}
+
+@media(max-width:700px){
+  .topics-grid{grid-template-columns:1fr 1fr;padding:0 14px 32px}
+  .topbar{padding:12px 14px}
+  .topics-header,.category-filters{padding-left:14px;padding-right:14px}
+  .detail-hero{padding:28px 14px}
+  .detail-hero-inner{flex-direction:column;text-align:center}
+  .tab-content{padding:24px 14px}
+  .quiz-options{grid-template-columns:1fr}
+  .games-grid{grid-template-columns:1fr 1fr}
+  .hero-btns{flex-direction:column;align-items:center}
+  .mascota-bubble{right:-50px;font-size:0.7rem;max-width:140px}
+}
+</style>
+</head>
+<body>
+
+<!-- MASCOTA INTRO OVERLAY -->
+<div class="mascota-overlay" id="mascotaOverlay">
+  <div class="mascota-box">
+    <div class="mascota-header">
+      <h3>🎓 BIENVENIDO A IPT ACADEMY</h3>
+      <button class="mascota-close-btn" onclick="closeMascota()">✕</button>
+    </div>
+    <div class="mascota-stage">
+
+      <!-- SVG Mascota IPT -->
+      <div class="mascota-svg-wrap">
+        <svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg">
+          <g class="mascota-body">
+            <!-- Sombra -->
+            <ellipse cx="80" cy="192" rx="38" ry="7" fill="rgba(0,0,0,0.18)"/>
+            <!-- Cuerpo principal -->
+            <rect x="38" y="90" width="84" height="85" rx="22" fill="#1e50a2"/>
+            <!-- Cuerpo degradado -->
+            <rect x="38" y="90" width="84" height="85" rx="22" fill="url(#bodyGrad)"/>
+            <!-- Cabeza -->
+            <ellipse cx="80" cy="68" rx="42" ry="40" fill="#2563eb"/>
+            <ellipse cx="80" cy="68" rx="42" ry="40" fill="url(#headGrad)"/>
+            <!-- Oreja izquierda -->
+            <ellipse cx="42" cy="58" rx="9" ry="11" fill="#1e50a2"/>
+            <!-- Oreja derecha -->
+            <ellipse cx="118" cy="58" rx="9" ry="11" fill="#1e50a2"/>
+            <!-- Gorra IPT -->
+            <rect x="46" y="28" width="68" height="20" rx="10" fill="#0a1628"/>
+            <rect x="36" y="38" width="88" height="8" rx="4" fill="#0d2147"/>
+            <text x="80" y="43" text-anchor="middle" fill="#60a5fa" font-size="7" font-weight="900" font-family="Montserrat,sans-serif">IPT</text>
+            <!-- Visera gorra -->
+            <ellipse cx="80" cy="45" rx="44" ry="5" fill="#1a3a6e"/>
+            <!-- Cara - Ojos -->
+            <ellipse cx="64" cy="64" rx="10" ry="12" fill="white"/>
+            <ellipse cx="96" cy="64" rx="10" ry="12" fill="white"/>
+            <ellipse class="mascota-eye-l" cx="66" cy="66" rx="6" ry="7" fill="#0a1628"/>
+            <ellipse class="mascota-eye-r" cx="98" cy="66" rx="6" ry="7" fill="#0a1628"/>
+            <circle cx="68" cy="64" r="2" fill="white"/>
+            <circle cx="100" cy="64" r="2" fill="white"/>
+            <!-- Nariz -->
+            <ellipse cx="80" cy="76" rx="4" ry="3" fill="#60a5fa"/>
+            <!-- Boca sonrisa -->
+            <path d="M68 84 Q80 94 92 84" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- Mejillas -->
+            <ellipse cx="56" cy="80" rx="9" ry="6" fill="#f87171" opacity="0.5"/>
+            <ellipse cx="104" cy="80" rx="9" ry="6" fill="#f87171" opacity="0.5"/>
+            <!-- Corbata -->
+            <polygon points="76,90 84,90 82,118 80,122 78,118" fill="#f59e0b"/>
+            <!-- Brazos -->
+            <rect x="10" y="92" width="28" height="14" rx="7" fill="#1e50a2" class="mascota-arm-l"/>
+            <rect class="mascota-arm-r" x="122" y="92" width="28" height="14" rx="7" fill="#1e50a2"/>
+            <!-- Manos -->
+            <circle cx="14" cy="99" r="9" fill="#60a5fa"/>
+            <circle cx="146" cy="99" r="9" fill="#60a5fa"/>
+            <!-- Pies -->
+            <ellipse cx="62" cy="182" rx="18" ry="10" fill="#1a3a6e"/>
+            <ellipse cx="98" cy="182" rx="18" ry="10" fill="#1a3a6e"/>
+            <!-- Botón -->
+            <circle cx="80" cy="130" r="5" fill="#60a5fa"/>
+            <circle cx="80" cy="150" r="5" fill="#60a5fa"/>
+          </g>
+          <defs>
+            <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:0.3"/>
+              <stop offset="100%" style="stop-color:#0a1628;stop-opacity:0"/>
+            </linearGradient>
+            <linearGradient id="headGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:0.4"/>
+              <stop offset="100%" style="stop-color:#0a1628;stop-opacity:0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="mascota-bubble" id="mascotaBubble">¡Hola! Soy Lex 🎓</div>
+      </div>
+
+      <!-- Pasos de instrucciones -->
+      <div class="mascota-steps" id="mascotaSteps">
+        <div class="mascota-step active" id="mStep0">
+          <span class="mascota-step-icon">👋</span>
+          <h4>¡Hola! Soy Lex, tu tutor de IPT Academy</h4>
+          <p>Estoy aquí para guiarte en tu aprendizaje de inglés. Con <b>50 temas</b> y <b>10 juegos por tema</b> generados por IA, ¡cada sesión es única!</p>
+        </div>
+        <div class="mascota-step" id="mStep1">
+          <span class="mascota-step-icon">📚</span>
+          <h4>Paso 1 – Elige un Tema</h4>
+          <p>Explora los <b>50 temas</b> de gramática, vocabulario, pronunciación y speaking. Cada uno tiene su propia explicación detallada.</p>
+        </div>
+        <div class="mascota-step" id="mStep2">
+          <span class="mascota-step-icon">🎬</span>
+          <h4>Paso 2 – Mira el Video</h4>
+          <p>Cada tema tiene un <b>video de YouTube</b> para reforzar lo aprendido. Tú o tu profesor pueden agregar el link directamente en la plataforma.</p>
+        </div>
+        <div class="mascota-step" id="mStep3">
+          <span class="mascota-step-icon">🤖</span>
+          <h4>Paso 3 – Juega con la IA</h4>
+          <p>Los <b>10 juegos de cada tema</b> son generados por Inteligencia Artificial. ¡Nunca verás las mismas preguntas dos veces! Al terminar, pulsa <b>"Generar Más"</b> para rondas infinitas.</p>
+        </div>
+        <div class="mascota-step" id="mStep4">
+          <span class="mascota-step-icon">🏆</span>
+          <h4>¡Listo para empezar!</h4>
+          <p>Gana puntos ⭐, cuida tus vidas ❤️ y diviértete aprendiendo. <b>¡El inglés nunca fue tan fácil!</b> ¿Comenzamos?</p>
+        </div>
+      </div>
+
+      <!-- Navegación -->
+      <div class="mascota-nav">
+        <button class="mascota-nav-btn prev" id="mBtnPrev" onclick="mascotaNav(-1)" style="visibility:hidden">← Atrás</button>
+        <div class="mascota-dots" id="mascotaDots"></div>
+        <button class="mascota-nav-btn next" id="mBtnNext" onclick="mascotaNav(1)">Siguiente →</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- LANDING -->
+<div id="screen-landing" class="screen active">
+  <div class="particles" id="particles"></div>
+  <div class="landing-content">
+    <div class="logo-badge">
+      <div class="logo-icon">IPT</div>
+      <div class="logo-text">
+        <span>IPT ACADEMY</span>
+        <span>English Learning Platform</span>
+      </div>
+    </div>
+    <h1 class="hero-title">Aprende <em>English</em><br>como Nunca Antes</h1>
+    <p class="hero-sub">50 temas completos · 10 juegos por tema · <strong style="color:#bfdbfe">100% generados por IA</strong> · Preguntas infinitas</p>
+    <div class="hero-stats">
+      <div class="stat"><strong>50</strong><span>Temas</span></div>
+      <div class="stat"><strong>500+</strong><span>Juegos</span></div>
+      <div class="stat"><strong>∞</strong><span>Preguntas IA</span></div>
+    </div>
+    <div class="hero-btns">
+      <button class="btn-enter" onclick="showTopics()">🚀 Comenzar Ahora</button>
+      <button class="btn-mascota" onclick="openMascota()">🤖 Ver Tutorial con Lex</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOPICS -->
+<div id="screen-topics" class="screen">
+  <div class="topbar">
+    <div class="topbar-logo" onclick="showLanding()">
+      <div class="topbar-logo-icon">IPT</div>
+      <div class="topbar-logo-name">IPT Academy<small>English Platform</small></div>
+    </div>
+    <div class="topbar-search">
+      <input type="text" placeholder="Buscar tema..." oninput="filterTopics(this.value)" id="searchInput">
+    </div>
+    <div class="progress-pill" id="progressPill">0 / 50 temas</div>
+  </div>
+  <div class="topics-header">
+    <h2>📚 English Topics</h2>
+    <p>Elige un tema — explicación profunda, video y 10 juegos generados por IA</p>
+  </div>
+  <div class="category-filters" id="catFilters"></div>
+  <div class="topics-grid" id="topicsGrid"></div>
+</div>
+
+<!-- TOPIC DETAIL -->
+<div id="screen-topic" class="screen">
+  <div class="detail-topbar">
+    <button class="btn-back" onclick="showTopics()">← Volver</button>
+    <h2 id="detailTopbarTitle"></h2>
+  </div>
+  <div class="detail-hero" id="detailHero">
+    <div class="detail-hero-inner">
+      <div class="detail-hero-icon" id="detailIcon"></div>
+      <div class="detail-hero-text">
+        <h1 id="detailTitle"></h1>
+        <p id="detailDesc"></p>
+      </div>
+    </div>
+  </div>
+  <div class="detail-tabs">
+    <button class="tab-btn active" onclick="switchTab('explanation',this)">📖 Explicación</button>
+    <button class="tab-btn" onclick="switchTab('video',this)">🎬 Video</button>
+    <button class="tab-btn" onclick="switchTab('games',this)">🎮 Juegos (10)</button>
+  </div>
+  <div id="tab-explanation" class="tab-content active"></div>
+  <div id="tab-video" class="tab-content"></div>
+  <div id="tab-games" class="tab-content"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="gameModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div><h3 id="modalTitle"></h3><p id="modalSubtitle"></p></div>
+      <button class="modal-close" onclick="closeGame()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<canvas class="confetti-canvas" id="confettiCanvas"></canvas>
+
+<script>
+// ============================================================
+// MASCOTA CONTROLLER
+// ============================================================
+var mascotaStep = 0;
+var mascotaTotal = 5;
+var mascotaBubbles = [
+  '¡Hola! Soy Lex 🎓',
+  '📚 Hay 50 temas para explorar',
+  '🎬 Cada tema tiene video',
+  '🤖 ¡La IA hace todo!',
+  '🚀 ¡Vamos a aprender!'
+];
+
+function openMascota() {
+  mascotaStep = 0;
+  renderMascotaDots();
+  updateMascotaStep();
+  document.getElementById('mascotaOverlay').classList.add('open');
+  setTimeout(function(){ showBubble(mascotaBubbles[0]); }, 400);
+}
+function closeMascota() {
+  document.getElementById('mascotaOverlay').classList.remove('open');
+}
+function mascotaNav(dir) {
+  mascotaStep = Math.max(0, Math.min(mascotaTotal - 1, mascotaStep + dir));
+  updateMascotaStep();
+  showBubble(mascotaBubbles[mascotaStep]);
+}
+function updateMascotaStep() {
+  for (var i = 0; i < mascotaTotal; i++) {
+    var el = document.getElementById('mStep' + i);
+    if (el) el.classList.toggle('active', i === mascotaStep);
+  }
+  var prev = document.getElementById('mBtnPrev');
+  var next = document.getElementById('mBtnNext');
+  prev.style.visibility = mascotaStep === 0 ? 'hidden' : 'visible';
+  if (mascotaStep === mascotaTotal - 1) {
+    next.textContent = '🚀 ¡Comenzar!';
+    next.onclick = function() { closeMascota(); showTopics(); };
+  } else {
+    next.textContent = 'Siguiente →';
+    next.onclick = function() { mascotaNav(1); };
+  }
+  renderMascotaDots();
+}
+function renderMascotaDots() {
+  var d = document.getElementById('mascotaDots');
+  var h = '';
+  for (var i = 0; i < mascotaTotal; i++) {
+    h += '<div class="mascota-dot' + (i === mascotaStep ? ' active' : '') + '" onclick="mascotaStep=' + i + ';updateMascotaStep();showBubble(mascotaBubbles['+i+'])"></div>';
+  }
+  d.innerHTML = h;
+}
+function showBubble(text) {
+  var b = document.getElementById('mascotaBubble');
+  b.classList.remove('show');
+  setTimeout(function() { b.textContent = text; b.classList.add('show'); }, 100);
+}
+
+// ============================================================
+// TOPIC DATA
+// ============================================================
+function buildTable(headers, rows) {
+  var h = headers.map(function(h){return '<th>'+h+'</th>';}).join('');
+  var r = rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('');
+  return '<table class="structure-table"><thead><tr>'+h+'</tr></thead><tbody>'+r+'</tbody></table>';
+}
+function buildExpl(sections) {
+  return sections.map(function(s){
+    return '<div class="expl-card"><h3>'+s[0]+'</h3><p>'+s[1]+'</p></div>';
+  }).join('');
+}
+
+var TOPICS = [
+  {id:1,icon:'🔤',color:'linear-gradient(135deg,#1240a0,#2d7ae0)',cat:'Tenses',title:'Simple Present',level:'A1',
+   desc:'Acciones habituales, rutinas, verdades universales y estados permanentes.',
+   expl: buildExpl([
+     ['📌 Simple Present','Se usa para <b>hábitos, rutinas, verdades universales y estados permanentes</b>. Es el tiempo más común en inglés.'],
+     ['🏗️ Estructura', buildTable(['Tipo','Ejemplo'],[['✅ Afirmativa','She <b>goes</b> to school every day.'],['❌ Negativa',"He <b>doesn't eat</b> meat."],['❓ Pregunta','<b>Do</b> you study English?']]) + '<div class="code-example">3rd person: add <span class="hl">-s / -es</span><br>go → <span class="hl">goes</span> | watch → <span class="hl">watches</span> | study → <span class="hl">studies</span></div>'],
+     ['⏰ Signal Words','<b>always, usually, often, sometimes, rarely, never, every day/week/month</b>']
+   ]),
+   vid:'Simple Present – Complete Lesson',ytId:'',
+   match:[['goes','va'],['studies','estudia'],['always','siempre'],['never','nunca'],['does','hace'],['doesn\'t','no hace']]
+  },
+  {id:2,icon:'⏳',color:'linear-gradient(135deg,#1a5276,#1abc9c)',cat:'Tenses',title:'Present Continuous',level:'A1',
+   desc:'Acciones que están sucediendo ahora mismo o en un periodo de tiempo actual.',
+   expl: buildExpl([
+     ['📌 Present Continuous','Describe acciones <b>en progreso ahora mismo</b> o en un período temporal presente.'],
+     ['🏗️ am/is/are + V-ing', buildTable(['Tipo','Ejemplo'],[['✅','I <b>am studying</b> right now.'],['❌',"She <b>isn\'t working</b> today."],['❓','<b>Are</b> they playing?']]) + '<div class="code-example">run → <span class="hl">running</span> | write → <span class="hl">writing</span> | sit → <span class="hl">sitting</span></div>'],
+     ['⏰ Signal Words','<b>now, right now, at the moment, currently, today, this week</b>']
+   ]),
+   vid:'Present Continuous – Full Lesson',ytId:'',
+   match:[['is eating','está comiendo'],['are playing','están jugando'],['am working','estoy trabajando'],['right now','ahora mismo'],['currently','actualmente']]
+  },
+  {id:3,icon:'📅',color:'linear-gradient(135deg,#6c3483,#a569bd)',cat:'Tenses',title:'Simple Past',level:'A1',
+   desc:'Acciones completadas en un tiempo específico del pasado.',
+   expl: buildExpl([
+     ['📌 Simple Past','Para acciones <b>completadas en el pasado</b>. Regular: add -ed. Irregular: learn by memory.'],
+     ['🏗️ Estructura', buildTable(['Tipo','Ejemplo'],[['✅','I <b>visited</b> Paris / She <b>went</b> home.'],['❌',"He <b>didn\'t call</b>."],['❓','<b>Did</b> you see her?']]) + '<div class="code-example">go → <span class="hl">went</span> | see → <span class="hl">saw</span> | have → <span class="hl">had</span></div>'],
+     ['⏰ Signal Words','<b>yesterday, last night/week/year, ago, in 2020, when</b>']
+   ]),
+   vid:'Simple Past – Regular & Irregular',ytId:'',
+   match:[['went','fue'],['saw','vio'],['had','tuvo'],['ate','comió'],['came','vino']]
+  },
+  {id:4,icon:'⏪',color:'linear-gradient(135deg,#1e40af,#3b82f6)',cat:'Tenses',title:'Past Continuous',level:'A2',
+   desc:'Acciones que estaban ocurriendo en un momento específico del pasado.',
+   expl: buildExpl([
+     ['📌 Past Continuous','Describe acciones <b>en progreso</b> en un momento del pasado. Se combina con Simple Past usando when/while.'],
+     ['🏗️ was/were + V-ing', buildTable(['Tipo','Ejemplo'],[['✅','She <b>was sleeping</b> at 10pm.'],['❌',"He <b>wasn\'t watching</b> TV."],['❓','<b>Were</b> you sleeping?']])],
+     ['🔗 Combinación','I <b>was cooking</b> when he <b>called</b>.<br>While she <b>was studying</b>, the dog <b>barked</b>.']
+   ]),
+   vid:'Past Continuous Explained',ytId:'',
+   match:[['was sleeping','estaba durmiendo'],['were playing','estaban jugando'],['while','mientras'],['when','cuando'],['wasn\'t working','no estaba trabajando']]
+  },
+  {id:5,icon:'✅',color:'linear-gradient(135deg,#047857,#34d399)',cat:'Tenses',title:'Present Perfect',level:'B1',
+   desc:'Acciones pasadas con relevancia en el presente. Experiencias y resultados.',
+   expl: buildExpl([
+     ['📌 Present Perfect','Conecta el <b>pasado con el presente</b>. Para experiencias de vida, acciones recientes y situaciones que continúan.'],
+     ['🏗️ have/has + Past Participle', buildTable(['Tipo','Ejemplo'],[['✅','I <b>have visited</b> Paris.'],['❌',"She <b>hasn\'t eaten</b>."],['❓','<b>Have</b> you ever been there?']]) + '<div class="code-example">go→<span class="hl">gone</span> | be→<span class="hl">been</span> | see→<span class="hl">seen</span> | eat→<span class="hl">eaten</span></div>'],
+     ['⏰ Signal Words','<b>already, yet, ever, never, just, recently, since, for, so far</b>']
+   ]),
+   vid:'Present Perfect – Clearly Explained',ytId:'',
+   match:[['already','ya'],['yet','todavía'],['ever','alguna vez'],['never','nunca'],['just','recién'],['since','desde']]
+  },
+  {id:6,icon:'🔄',color:'linear-gradient(135deg,#1e3a8a,#6366f1)',cat:'Tenses',title:'Present Perfect Continuous',level:'B1',
+   desc:'Acciones que comenzaron en el pasado y continúan ahora. Énfasis en la duración.',
+   expl: buildExpl([
+     ['📌 Present Perfect Continuous','Enfatiza la <b>duración</b> de una actividad que comenzó en el pasado y continúa.'],
+     ['🏗️ have/has + been + V-ing', buildTable(['Tipo','Ejemplo'],[['✅','I <b>have been studying</b> for 3 hours.'],['❌',"She <b>hasn\'t been sleeping</b> well."],['❓','<b>Have</b> you been waiting long?']])],
+     ['⚖️ Diferencia','I <b>have read</b> the book. (completado)<br>I <b>have been reading</b> for an hour. (duración)']
+   ]),
+   vid:'Present Perfect Continuous',ytId:'',
+   match:[['for','duración'],['since','desde'],['have been working','he estado trabajando'],['how long','cuánto tiempo'],['has been raining','ha estado lloviendo']]
+  },
+  {id:7,icon:'📜',color:'linear-gradient(135deg,#92400e,#f59e0b)',cat:'Tenses',title:'Past Perfect',level:'B1',
+   desc:'Acción completada ANTES de otra acción en el pasado. El "pasado del pasado".',
+   expl: buildExpl([
+     ['📌 Past Perfect','Indica que una acción <b>ocurrió antes</b> que otra en el pasado.'],
+     ['🏗️ had + Past Participle', buildTable(['Tipo','Ejemplo'],[['✅','She <b>had left</b> before I arrived.'],['❌',"He <b>hadn\'t eaten</b>."],['❓','<b>Had</b> you seen her before?']])],
+     ['⏰ Signal Words','<b>before, after, already, just, when, by the time, never</b>']
+   ]),
+   vid:'Past Perfect – The Past Before the Past',ytId:'',
+   match:[['had eaten','había comido'],['hadn\'t slept','no había dormido'],['before','antes de'],['by the time','para cuando'],['already','ya']]
+  },
+  {id:8,icon:'🌊',color:'linear-gradient(135deg,#1e3a8a,#6366f1)',cat:'Tenses',title:'Past Perfect Continuous',level:'B2',
+   desc:'Acción en progreso hasta un momento del pasado. Duración antes de otro evento.',
+   expl: buildExpl([
+     ['📌 Past Perfect Continuous','Enfatiza la <b>duración de una acción</b> hasta un punto en el pasado.'],
+     ['🏗️ had + been + V-ing', buildTable(['Ejemplo','Significado'],[['She <b>had been running</b> for an hour when she fell.','Duración antes del evento'],['He was tired because he <b>had been working</b> all day.','Causa → efecto']])]
+   ]),
+   vid:'Past Perfect Continuous',ytId:'',
+   match:[['had been running','había estado corriendo'],['had been waiting','había estado esperando'],['for two hours','por dos horas'],['when she fell','cuando cayó'],['all day','todo el día']]
+  },
+  {id:9,icon:'🚀',color:'linear-gradient(135deg,#1240a0,#2d7ae0)',cat:'Tenses',title:'Future Simple (Will)',level:'A2',
+   desc:'Predicciones, decisiones espontáneas, promesas y ofrecimientos con WILL.',
+   expl: buildExpl([
+     ['📌 Future Simple – Will','Expresa <b>decisiones espontáneas</b>, predicciones, promesas y ofrecimientos.'],
+     ['🏗️ will + base verb', buildTable(['Tipo','Ejemplo'],[['✅','I <b>will call</b> you later.'],['❌',"She <b>won\'t come</b>."],['❓','<b>Will</b> you help me?']]) + "<div class='code-example'>will = 'll | will not = won't</div>"],
+     ['📌 Usos','🔮 Predicción: <i>It will rain.</i><br>⚡ Espontáneo: <i>I\'ll have the salad.</i><br>🤝 Promesa: <i>I will always love you.</i>']
+   ]),
+   vid:'Future Simple – Will',ytId:'',
+   match:[['will call','llamará'],['won\'t come','no vendrá'],['I\'ll help','yo ayudaré'],['prediction','predicción'],['promise','promesa']]
+  },
+  {id:10,icon:'🎯',color:'linear-gradient(135deg,#065f46,#10b981)',cat:'Tenses',title:'Future – Going To',level:'A2',
+   desc:'Planes previos e intenciones. Predicciones basadas en evidencia visible.',
+   expl: buildExpl([
+     ['📌 Going To','Expresa <b>planes e intenciones previas</b> y predicciones basadas en evidencia observable.'],
+     ['🏗️ am/is/are + going to + V', buildTable(['Tipo','Ejemplo'],[['Plan previo','I <b>am going to</b> study medicine.'],['Evidencia','Look! It <b>is going to</b> rain.'],['❌',"She <b>isn\'t going to</b> come."]])],
+     ['⚖️ Will vs Going To','📋 <b>Going to:</b> plan previo<br>⚡ <b>Will:</b> decisión espontánea']
+   ]),
+   vid:'Going To vs Will',ytId:'',
+   match:[['prior plan','Going to'],['spontaneous','Will'],['is going to rain','va a llover'],['evidence','evidencia'],['intention','intención']]
+  },
+  {id:11,icon:'🔮',color:'linear-gradient(135deg,#4c1d95,#7c3aed)',cat:'Tenses',title:'Future Continuous',level:'B1',
+   desc:'Acción que estará en progreso en un momento específico del futuro.',
+   expl: buildExpl([
+     ['📌 Future Continuous','Describe una acción que <b>estará en progreso</b> en un momento específico del futuro.'],
+     ['🏗️ will + be + V-ing', buildTable(['Ejemplo','Significado'],[['At 8pm I <b>will be eating</b>.','En progreso en ese momento'],['This time tomorrow, she <b>will be flying</b>.','Mañana en ese momento']])]
+   ]),
+   vid:'Future Continuous Tense',ytId:'',
+   match:[['will be sleeping','estará durmiendo'],['won\'t be working','no estará trabajando'],['will be flying','estará volando'],['this time tomorrow','mañana a esta hora']]
+  },
+  {id:12,icon:'🏆',color:'linear-gradient(135deg,#92400e,#fbbf24)',cat:'Tenses',title:'Future Perfect',level:'B2',
+   desc:'Acción que habrá sido completada antes de un momento específico en el futuro.',
+   expl: buildExpl([
+     ['📌 Future Perfect','Expresa una acción que <b>habrá sido completada</b> antes de un punto específico en el futuro.'],
+     ['🏗️ will + have + Past Participle', buildTable(['Ejemplo','Significado'],[['By 2030, she <b>will have graduated</b>.','Completo antes de 2030'],['I <b>will have finished</b> by noon.','Listo antes del mediodía']])],
+     ['⏰ Signal Words','<b>by, by the time, before, in [period]</b>']
+   ]),
+   vid:'Future Perfect Tense',ytId:'',
+   match:[['by Friday','para el viernes'],['will have finished','habrá terminado'],['won\'t have completed','no habrá completado'],['by the time','para cuando'],['will have graduated','habrá graduado']]
+  }
+];
+
+// Add remaining 38 topics (13-50)
+var extraDefs = [
+  {i:'🤝',c:'linear-gradient(135deg,#0c4a6e,#0ea5e9)',cat:'Grammar',t:'Modal Verbs',lv:'A2',d:'Can, could, must, should, may, might, would – auxiliares modales completos.'},
+  {i:'❓',c:'linear-gradient(135deg,#7c2d12,#fb923c)',cat:'Grammar',t:'Question Formation',lv:'A1',d:'Yes/No questions, Wh-questions y preguntas indirectas.'},
+  {i:'🔗',c:'linear-gradient(135deg,#134e4a,#2dd4bf)',cat:'Grammar',t:'Conditionals (0,1,2,3)',lv:'B1',d:'Zero, First, Second y Third Conditionals. Situaciones reales e hipotéticas.'},
+  {i:'🔀',c:'linear-gradient(135deg,#1c1917,#78716c)',cat:'Grammar',t:'Passive Voice',lv:'B1',d:'Voz pasiva en todos los tiempos. Cuando el agente no importa.'},
+  {i:'🔁',c:'linear-gradient(135deg,#2e1065,#c084fc)',cat:'Grammar',t:'Gerunds & Infinitives',lv:'B1',d:'Cuándo usar V-ing y cuándo to + V.'},
+  {i:'💬',c:'linear-gradient(135deg,#042f2e,#2dd4bf)',cat:'Grammar',t:'Reported Speech',lv:'B1',d:'Cómo reportar lo que alguien dijo. Cambios de tiempos y pronombres.'},
+  {i:'✨',c:'linear-gradient(135deg,#581c87,#a855f7)',cat:'Grammar',t:'Adjectives & Adverbs',lv:'A2',d:'Descripción con adjetivos y cómo modificar verbos con adverbios.'},
+  {i:'📊',c:'linear-gradient(135deg,#14532d,#4ade80)',cat:'Grammar',t:'Comparatives & Superlatives',lv:'A2',d:'Comparar personas y cosas: bigger, more interesting, the best.'},
+  {i:'📍',c:'linear-gradient(135deg,#065f46,#34d399)',cat:'Grammar',t:'Prepositions',lv:'A1',d:'In, on, at, by, near, between, under – preposiciones de lugar y tiempo.'},
+  {i:'👤',c:'linear-gradient(135deg,#0f172a,#475569)',cat:'Grammar',t:'Pronouns',lv:'A1',d:'Personal, possessive, reflexive and object pronouns.'},
+  {i:'🔤',c:'linear-gradient(135deg,#9d174d,#ec4899)',cat:'Grammar',t:'Articles: A, An, The',lv:'A1',d:'Uso correcto de artículos definidos e indefinidos.'},
+  {i:'🏠',c:'linear-gradient(135deg,#1e3a5f,#3b82f6)',cat:'Vocabulary',t:'Home & Daily Life',lv:'A1',d:'Vocabulario del hogar, habitaciones y rutinas diarias.'},
+  {i:'🍔',c:'linear-gradient(135deg,#92400e,#f59e0b)',cat:'Vocabulary',t:'Food & Nutrition',lv:'A1',d:'Alimentos, sabores, cocina y hábitos alimenticios.'},
+  {i:'✈️',c:'linear-gradient(135deg,#0369a1,#7dd3fc)',cat:'Vocabulary',t:'Travel & Transportation',lv:'A2',d:'Vocabulario esencial para viajar: aeropuerto, transporte, hoteles.'},
+  {i:'🏥',c:'linear-gradient(135deg,#065f46,#6ee7b7)',cat:'Vocabulary',t:'Health & Body',lv:'A2',d:'Vocabulario del cuerpo humano, síntomas y en el médico.'},
+  {i:'😊',c:'linear-gradient(135deg,#7c2d12,#fdba74)',cat:'Vocabulary',t:'Emotions & Feelings',lv:'A1',d:'Vocabulario emocional: cómo expresar sentimientos en inglés.'},
+  {i:'💻',c:'linear-gradient(135deg,#0f172a,#38bdf8)',cat:'Vocabulary',t:'Technology & Internet',lv:'A2',d:'Vocabulario tecnológico: dispositivos, internet, redes sociales.'},
+  {i:'👗',c:'linear-gradient(135deg,#4a044e,#e879f9)',cat:'Vocabulary',t:'Clothes & Fashion',lv:'A1',d:'Vocabulario de ropa, accesorios y cómo describir outfits.'},
+  {i:'⚽',c:'linear-gradient(135deg,#166534,#86efac)',cat:'Vocabulary',t:'Sports & Hobbies',lv:'A1',d:'Deportes, hobbies y actividades de tiempo libre.'},
+  {i:'🛍️',c:'linear-gradient(135deg,#701a75,#f0abfc)',cat:'Vocabulary',t:'Shopping & Money',lv:'A1',d:'Vocabulario de compras, precios y transacciones.'},
+  {i:'🌿',c:'linear-gradient(135deg,#14532d,#a7f3d0)',cat:'Vocabulary',t:'Nature & Environment',lv:'A2',d:'Vocabulario de naturaleza, medio ambiente y ecología.'},
+  {i:'🎓',c:'linear-gradient(135deg,#1e40af,#93c5fd)',cat:'Vocabulary',t:'Education & School',lv:'A1',d:'Vocabulario escolar y universitario.'},
+  {i:'👨‍👩‍👧',c:'linear-gradient(135deg,#831843,#fda4af)',cat:'Vocabulary',t:'Family & Relationships',lv:'A1',d:'Vocabulario de familia, relaciones y vínculos.'},
+  {i:'🔢',c:'linear-gradient(135deg,#1e3a5f,#3b82f6)',cat:'Vocabulary',t:'Numbers, Dates & Time',lv:'A1',d:'Números cardinales, ordinales, fechas y horas.'},
+  {i:'🌦️',c:'linear-gradient(135deg,#0c4a6e,#bae6fd)',cat:'Vocabulary',t:'Weather & Seasons',lv:'A1',d:'Vocabulario del clima, estaciones y fenómenos naturales.'},
+  {i:'🗣️',c:'linear-gradient(135deg,#0c4a6e,#67e8f9)',cat:'Pronunciation',t:'Pronunciation – Vowels',lv:'A2',d:'Sonidos vocales del inglés: cortos, largos y diptongos.'},
+  {i:'🔊',c:'linear-gradient(135deg,#1e3a5f,#60a5fa)',cat:'Pronunciation',t:'Pronunciation – Consonants',lv:'A2',d:'Sonidos consonánticos y patrones difíciles del inglés.'},
+  {i:'🎵',c:'linear-gradient(135deg,#3b0764,#a78bfa)',cat:'Pronunciation',t:'Word Stress & Rhythm',lv:'B1',d:'Acento de palabras, ritmo y entonación en inglés.'},
+  {i:'👋',c:'linear-gradient(135deg,#7c2d12,#fb923c)',cat:'Speaking',t:'Greetings & Small Talk',lv:'A1',d:'Cómo saludar, presentarse y mantener conversaciones cotidianas.'},
+  {i:'💭',c:'linear-gradient(135deg,#4a044e,#d946ef)',cat:'Speaking',t:'Expressing Opinions',lv:'B1',d:'Cómo dar, defender y responder a opiniones en inglés.'},
+  {i:'⚖️',c:'linear-gradient(135deg,#0f172a,#94a3b8)',cat:'Speaking',t:'Agreeing & Disagreeing',lv:'A2',d:'Cómo acordar y discrepar educadamente en inglés.'},
+  {i:'🗺️',c:'linear-gradient(135deg,#065f46,#34d399)',cat:'Speaking',t:'Giving Directions',lv:'A1',d:'Cómo dar y seguir direcciones en inglés.'},
+  {i:'📞',c:'linear-gradient(135deg,#1e40af,#60a5fa)',cat:'Speaking',t:'Making Reservations',lv:'A2',d:'Cómo hacer reservaciones por teléfono o en persona.'},
+  {i:'🎤',c:'linear-gradient(135deg,#7c2d12,#f97316)',cat:'Speaking',t:'Job Interviews',lv:'B1',d:'Vocabulario y frases para entrevistas de trabajo en inglés.'},
+  {i:'💼',c:'linear-gradient(135deg,#1e3a8a,#4f46e5)',cat:'Business',t:'Business English',lv:'B1',d:'Vocabulario corporativo, emails profesionales y reuniones.'},
+  {i:'🌍',c:'linear-gradient(135deg,#7c2d12,#f97316)',cat:'Culture',t:'American vs British English',lv:'A2',d:'Diferencias de vocabulario, ortografía y pronunciación.'},
+  {i:'🌀',c:'linear-gradient(135deg,#0c4a6e,#38bdf8)',cat:'Vocabulary',t:'Phrasal Verbs',lv:'B1',d:'Los phrasal verbs más usados en inglés con ejemplos prácticos.'},
+  {i:'💡',c:'linear-gradient(135deg,#78350f,#fcd34d)',cat:'Vocabulary',t:'Idioms & Expressions',lv:'B1',d:'Las expresiones idiomáticas más usadas en inglés nativo.'}
+];
+
+extraDefs.forEach(function(ex, idx) {
+  var id = idx + 13;
+  TOPICS.push({
+    id: id, icon: ex.i, color: ex.c, cat: ex.cat, title: ex.t, level: ex.lv, desc: ex.d,
+    expl: buildExpl([
+      ['📌 ' + ex.t, ex.d + ' — aprende con explicaciones claras, estructuras y práctica interactiva.'],
+      ['📍 Puntos clave','<b>Fundamentos y reglas principales</b><br>Ejemplos en contexto real<br>Errores comunes y cómo evitarlos<br>Práctica guiada con 10 juegos interactivos generados por IA']
+    ]),
+    vid: ex.t + ' – Full Lesson', ytId: '',
+    match:[['grammar','gramática'],['vocabulary','vocabulario'],['practice','práctica'],['fluency','fluidez'],['improve','mejorar']]
+  });
+});
+
+// ============================================================
+// GAME STATE
+// ============================================================
+var score=0, lives=3, done={}, curTopicId=null;
+var timerInt=null, secs=30;
+var qIdx=0, fIdx=0, sIdx=0, tyIdx=0, tfIdx=0, wbIdx=0, liIdx=0;
+var curQs=[], curFs=[], curWs=[], curSents=[], curTF=[], curWBWords=[], curLi=[];
+var mLeft=null, mDone=0, mPairs=[];
+var memFlipped=[], memDone=0, memLocked=false;
+var convOrder=[]; var wbBuilt='', wbTarget='';
+var curGameType='', curGameTopic=null;
+
+// ============================================================
+// AI GENERATION — all games powered by IA
+// ============================================================
+function callAI(prompt, maxTokens) {
+  return fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTokens || 1200,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(data){
+    var text = data.content.map(function(b){ return b.type === 'text' ? b.text : ''; }).join('');
+    return text.replace(/```json\s*|```/g,'').trim();
+  });
+}
+
+function genQuiz(t) {
+  return callAI(
+    'Generate 10 varied multiple-choice questions about the English topic "'+t.title+'" (level '+t.level+'). Each must test SPECIFIC knowledge unique to this topic. Return ONLY a JSON array, no markdown. Format: [{"q":"question text","o":["opt1","opt2","opt3","opt4"],"a":0}] where "a" is the correct answer index (0-3). Make every question different and educational. Topic description: '+t.desc
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genFill(t) {
+  return callAI(
+    'Generate 8 fill-in-the-blank sentences for the English topic "'+t.title+'" (level '+t.level+'). Return ONLY a JSON array. Format: [{"s":"Sentence with _____ blank.","a":"answer","h":"short hint"}]. The blank must be clearly related to '+t.title+'. Each sentence must be different. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genScramble(t) {
+  return callAI(
+    'Generate 8 key vocabulary words or short phrases (max 2 words) related to the English topic "'+t.title+'" (level '+t.level+'). Return ONLY a JSON array. Format: [{"w":"WORD","h":"hint or definition"}]. Words in UPPERCASE. Must be specific to '+t.title+'. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genTyping(t) {
+  return callAI(
+    'Generate 6 example sentences (10-20 words each) that demonstrate correct usage of "'+t.title+'" in English (level '+t.level+'). Return ONLY a JSON array of strings: ["sentence1","sentence2",...]. Sentences must showcase typical patterns of '+t.title+'. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genTF(t) {
+  return callAI(
+    'Generate 8 true/false statements about the English topic "'+t.title+'" (level '+t.level+'). Mix of 4 true and 4 false. Return ONLY a JSON array. Format: [{"s":"statement","a":true,"e":"brief explanation"}]. Statements must test real understanding of '+t.title+'. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genWB(t) {
+  return callAI(
+    'Generate 8 important vocabulary words (single words, 4-10 letters) related to "'+t.title+'" in English (level '+t.level+'). Return ONLY a JSON array of uppercase strings: ["WORD1","WORD2",...]. Words must be clearly linked to '+t.title+'. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genListen(t) {
+  return callAI(
+    'Generate 8 "read and choose" exercises for the English topic "'+t.title+'" (level '+t.level+'). Each gives a short English scenario and asks to pick the correct form. Return ONLY a JSON array. Format: [{"d":"scenario text (2-3 sentences)","o":["opt1","opt2","opt3","opt4"],"a":0}]. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genMatch(t) {
+  var matchData = t.match || [];
+  if (matchData.length >= 5) return Promise.resolve(matchData.slice(0,6));
+  return callAI(
+    'Generate 6 matching pairs for English topic "'+t.title+'" (English term → Spanish translation or definition). Return ONLY a JSON array: [["english","spanish"],...]. Pairs must be specific to '+t.title+'. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+function genConv(t) {
+  return callAI(
+    'Generate a short 6-line conversation in English that demonstrates "'+t.title+'" usage. Characters: two friends talking naturally. Return ONLY a JSON object. Format: {"title":"Conversation Title 🎭","lines":["line1","line2","line3","line4","line5","line6"]}. Lines must use '+t.title+' patterns. No markdown.'
+  ).then(function(txt){ return JSON.parse(txt); });
+}
+
+// ============================================================
+// LOADING SCREEN HELPER
+// ============================================================
+function aiLoadingHTML(title, topic) {
+  return '<div class="ai-loading" id="aiLoad">'+
+    '<div class="ai-spinner"></div>'+
+    '<span class="ai-badge">🤖 IA Generando</span>'+
+    '<p style="color:#64748b;margin-top:10px;font-size:.92rem">Creando <b>'+title+'</b> sobre <b>'+topic+'</b>...<br><small>Cada sesión es única ✨</small></p>'+
+  '</div>';
+}
+
+function showGameComplete(body) {
+  doConfetti(80);
+  var completeBanner = '<div class="game-complete-banner">'+
+    '<div style="font-size:2.5rem;margin-bottom:8px">🎉</div>'+
+    '<div class="game-complete-score">⭐ '+score+' puntos</div>'+
+    '<h3>¡Ronda completada!</h3>'+
+    '<p>La IA puede generar una ronda completamente nueva con contenido diferente</p>'+
+    '<button class="btn-generar-mas" onclick="relaunchGame()">🤖 Generar Más – Nueva Ronda IA ∞</button>'+
+  '</div>';
+  var fb = document.getElementById('fbMsg');
+  if (!fb) { fb = document.createElement('div'); fb.id = 'fbMsg'; fb.className = 'feedback-msg'; body.appendChild(fb); }
+  fb.className = 'feedback-msg show success';
+  fb.textContent = '✅ ¡Excelente! Ronda finalizada – ' + score + ' pts';
+  body.insertAdjacentHTML('beforeend', completeBanner);
+}
+
+function relaunchGame() {
+  if (curGameType && curGameTopic) {
+    score = 0; lives = 3;
+    openGame(curGameType, curGameTopic.id);
+  }
+}
+
+// ============================================================
+// GAMES TAB
+// ============================================================
+var GAME_DEFS = [
+  {k:'quiz',  ic:'❓',n:'Multiple Choice Quiz', d:'Preguntas de opción múltiple generadas por IA sobre el tema.',b:'badge-challenge'},
+  {k:'fill',  ic:'✏️',n:'Fill in the Blank',    d:'Completa oraciones con la respuesta correcta, generadas por IA.',b:'badge-fun'},
+  {k:'match', ic:'🔗',n:'Word Matching',         d:'Conecta términos con sus significados (generado por IA).',b:'badge-creative'},
+  {k:'scramble',ic:'🔀',n:'Word Scramble',       d:'Descifra palabras clave del tema contra el tiempo.',b:'badge-challenge'},
+  {k:'typing',ic:'⌨️',n:'Typing Practice',       d:'Escribe oraciones del tema creadas por IA.',b:'badge-fun'},
+  {k:'tf',    ic:'✅',n:'True or False',          d:'¿Correcto o incorrecto? Oraciones generadas por IA.',b:'badge-fun'},
+  {k:'wb',    ic:'🏗️',n:'Word Builder',           d:'Construye vocabulario del tema letra a letra.',b:'badge-creative'},
+  {k:'mem',   ic:'🧠',n:'Memory Cards',           d:'Encuentra todos los pares de vocabulario del tema.',b:'badge-challenge'},
+  {k:'listen',ic:'👂',n:'Read & Choose',          d:'Lee el escenario y elige la opción correcta.',b:'badge-creative'},
+  {k:'conv',  ic:'💬',n:'Conversation Order',     d:'Ordena una conversación generada por IA sobre el tema.',b:'badge-ai'}
+];
+
+function renderGamesTab(t) {
+  var html = '<div class="games-intro"><h3>🎮 10 Juegos – '+t.title+'</h3>'+
+    '<p>Todos los juegos son generados por <b>Inteligencia Artificial</b>. Cada vez son diferentes. Al terminar pulsa <b>Generar Más</b> para rondas infinitas. 🤖</p></div>';
+  html += '<div class="games-grid">';
+  GAME_DEFS.forEach(function(g){
+    html += '<div class="game-card" onclick="openGame(\''+g.k+'\','+t.id+')">'+
+      '<div class="game-icon">'+g.ic+'</div>'+
+      '<div class="game-name">'+g.n+'</div>'+
+      '<div class="game-desc">'+g.d+'</div>'+
+      '<span class="game-badge '+g.b+'">IA ✨</span>'+
+    '</div>';
+  });
+  html += '</div>';
+  document.getElementById('tab-games').innerHTML = html;
+}
+
+// ============================================================
+// GAME ENGINE
+// ============================================================
+function openGame(type, tid) {
+  score = 0; lives = 3;
+  var t = getT(tid);
+  curGameType = type;
+  curGameTopic = t;
+  var gi = GAME_DEFS.filter(function(g){ return g.k === type; })[0];
+  document.getElementById('modalTitle').textContent = gi.ic + ' ' + gi.n;
+  document.getElementById('modalSubtitle').textContent = t.title + ' · IA ✨';
+  document.querySelector('.modal-header').style.background = t.color;
+  var body = document.getElementById('modalBody');
+  if (timerInt){ clearInterval(timerInt); timerInt = null; }
+  convOrder = [];
+  if      (type === 'quiz')     launchQuiz(body, t);
+  else if (type === 'fill')     launchFill(body, t);
+  else if (type === 'match')    launchMatch(body, t);
+  else if (type === 'scramble') launchScramble(body, t);
+  else if (type === 'typing')   launchTyping(body, t);
+  else if (type === 'tf')       launchTF(body, t);
+  else if (type === 'wb')       launchWB(body, t);
+  else if (type === 'mem')      launchMem(body, t);
+  else if (type === 'listen')   launchListen(body, t);
+  else if (type === 'conv')     launchConv(body, t);
+  document.getElementById('gameModal').classList.add('open');
+  done[tid] = true; updateProg();
+}
+
+function closeGame() {
+  document.getElementById('gameModal').classList.remove('open');
+  if (timerInt){ clearInterval(timerInt); timerInt = null; }
+}
+
+function scoreBar() {
+  return '<div class="score-bar"><div class="score-display"><span id="scN">⭐ 0 pts</span></div><div class="lives" id="lvs">❤️❤️❤️</div></div>';
+}
+function addPts(n) { score += n; var e = document.getElementById('scN'); if(e) e.textContent = '⭐ '+score+' pts'; }
+function loseLive() { lives = Math.max(0, lives - 1); var e = document.getElementById('lvs'); if(e) e.textContent = '❤️'.repeat(lives) + '🖤'.repeat(3 - lives); }
+function feedback(ok, msg) {
+  var e = document.getElementById('fbMsg');
+  if (!e){ e = document.createElement('div'); e.id = 'fbMsg'; e.className = 'feedback-msg'; document.getElementById('modalBody').appendChild(e); }
+  e.className = 'feedback-msg show ' + (ok ? 'success' : 'error');
+  e.textContent = ok ? '✅ ' + msg : '❌ ' + msg;
+  if (ok) doConfetti(18);
+  setTimeout(function(){ e.classList.remove('show'); }, 2200);
+}
+function progBar(idx, total) {
+  return '<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" style="width:'+(idx/total*100)+'%"></div></div><div class="progress-label">'+(idx+1)+' / '+total+'</div></div>';
+}
+
+// ============================================================
+// QUIZ — IA generado
+// ============================================================
+function launchQuiz(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('preguntas de opción múltiple', t.title);
+  genQuiz(t).then(function(qs) {
+    curQs = qs; qIdx = 0;
+    body.innerHTML = scoreBar() + '<span class="ai-badge" style="margin-bottom:14px;display:inline-flex">🤖 IA – '+t.title+'</span><div id="qA"></div>';
+    nextQ(body, t);
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Quiz'); });
+}
+function nextQ(body, t) {
+  if (qIdx >= curQs.length) { showGameComplete(body || document.getElementById('modalBody')); return; }
+  var q = curQs[qIdx];
+  var o = q.o.map(function(opt,i){ return '<div class="quiz-opt" onclick="ansQ(this,'+i+','+q.a+')">'+opt+'</div>'; }).join('');
+  document.getElementById('qA').innerHTML = '<div class="quiz-question">'+q.q+'</div><div class="quiz-options">'+o+'</div>' + progBar(qIdx, curQs.length);
+}
+function ansQ(el, i, a) {
+  var opts = el.closest('.quiz-options').querySelectorAll('.quiz-opt');
+  opts.forEach(function(o){ o.style.pointerEvents = 'none'; });
+  if (i === a){ el.classList.add('correct'); addPts(10); feedback(true,'¡Correcto! +10 pts'); }
+  else { el.classList.add('wrong'); opts[a].classList.add('correct'); loseLive(); feedback(false,'Incorrecto.'); }
+  qIdx++;
+  setTimeout(function(){ nextQ(); }, 1800);
+}
+
+// ============================================================
+// FILL — IA generado
+// ============================================================
+function launchFill(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('oraciones para completar', t.title);
+  genFill(t).then(function(fs) {
+    curFs = fs; fIdx = 0;
+    body.innerHTML = scoreBar() + '<div id="fA"></div>';
+    nextF(body, t);
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Fill'); });
+}
+function nextF(body, t) {
+  if (fIdx >= curFs.length) { showGameComplete(body || document.getElementById('modalBody')); return; }
+  var f = curFs[fIdx];
+  document.getElementById('fA').innerHTML =
+    '<div class="fill-sentence">'+f.s.replace('_____','<span class="fill-blank">?????</span>')+'</div>'+
+    '<p style="text-align:center;color:#64748b;font-size:.85rem;margin-bottom:10px">💡 '+f.h+'</p>'+
+    '<input class="fill-input" id="fIn" type="text" placeholder="Escribe la respuesta aquí..."/>'+
+    '<button class="btn-check" onclick="checkFill()">✓ Verificar</button>'+
+    progBar(fIdx, curFs.length);
+  setTimeout(function(){ var i = document.getElementById('fIn'); if(i) i.focus(); }, 80);
+}
+function checkFill() {
+  var inp = document.getElementById('fIn'); if (!inp) return;
+  var ans = curFs[fIdx].a;
+  if (inp.value.trim().toLowerCase() === ans.toLowerCase()){
+    addPts(15); feedback(true,'¡Correcto! +15 pts'); fIdx++;
+    setTimeout(function(){ nextF(); }, 1800);
+  } else {
+    loseLive(); inp.style.borderColor = 'var(--red)'; feedback(false,'Era: "'+ans+'"');
+    setTimeout(function(){ inp.style.borderColor = ''; inp.value = ''; }, 2000);
+  }
+}
+
+// ============================================================
+// MATCH — IA generado
+// ============================================================
+function launchMatch(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('pares para conectar', t.title);
+  genMatch(t).then(function(pairs) {
+    mLeft = null; mDone = 0; mPairs = pairs;
+    var right = shuffle(mPairs.map(function(p){ return p[1]; }));
+    var lH = '', rH = '';
+    mPairs.forEach(function(p,i){ lH += '<div class="match-item" id="ml'+i+'" onclick="selML('+i+')">'+p[0]+'</div>'; });
+    right.forEach(function(r,i){
+      var origI = mPairs.findIndex(function(p){ return p[1] === r; });
+      rH += '<div class="match-item" id="mr'+i+'" onclick="selMR('+i+','+origI+')">'+r+'</div>';
+    });
+    body.innerHTML = scoreBar()+'<p style="text-align:center;color:#64748b;margin-bottom:14px;font-size:.88rem">Conecta cada término con su significado</p><div class="match-grid"><div class="match-col">'+lH+'</div><div class="match-col">'+rH+'</div></div>';
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Match'); });
+}
+function selML(i){ document.querySelectorAll('[id^="ml"]').forEach(function(e){ e.classList.remove('selected'); }); document.getElementById('ml'+i).classList.add('selected'); mLeft = i; }
+function selMR(i, origI) {
+  if (mLeft === null) return;
+  if (origI === mLeft){
+    document.getElementById('ml'+mLeft).classList.add('matched');
+    document.getElementById('mr'+i).classList.add('matched');
+    addPts(20); mDone++;
+    if (mDone === mPairs.length){ feedback(true,'¡Completaste todos los pares!'); doConfetti(50); showGameComplete(document.getElementById('modalBody')); }
+    else feedback(true,'¡Par correcto! +20 pts');
+  } else {
+    document.getElementById('ml'+mLeft).classList.add('wrong-match');
+    document.getElementById('mr'+i).classList.add('wrong-match');
+    loseLive(); feedback(false,'Par incorrecto');
+    setTimeout(function(){ document.querySelectorAll('.match-item').forEach(function(e){ e.classList.remove('wrong-match','selected'); }); }, 700);
+  }
+  mLeft = null;
+}
+
+// ============================================================
+// SCRAMBLE — IA generado
+// ============================================================
+function launchScramble(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('palabras para descifrar', t.title);
+  genScramble(t).then(function(words) {
+    curWs = words; sIdx = 0;
+    body.innerHTML = scoreBar() + '<div id="sA"></div>';
+    nextScr(body, t);
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Scramble'); });
+}
+function nextScr(body, t) {
+  if (sIdx >= curWs.length) { showGameComplete(body || document.getElementById('modalBody')); return; }
+  if (timerInt) clearInterval(timerInt);
+  secs = 30;
+  var item = curWs[sIdx];
+  var sc = item.w.split('').sort(function(){ return Math.random() - .5; }).join('');
+  document.getElementById('sA').innerHTML =
+    '<div class="scramble-word">'+sc+'</div>'+
+    '<div class="scramble-hint">💡 '+item.h+'</div>'+
+    '<div class="timer-display" id="tD">⏱ 30s</div>'+
+    '<input class="fill-input" id="sIn" type="text" placeholder="Escribe la palabra..."/>'+
+    '<button class="btn-check" onclick="checkScr()">✓ Verificar</button>';
+  timerInt = setInterval(function(){
+    secs--;
+    var e = document.getElementById('tD');
+    if (e){ e.textContent = '⏱ '+secs+'s'; if(secs<=8) e.classList.add('danger'); }
+    if (secs <= 0){ clearInterval(timerInt); loseLive(); feedback(false,'Tiempo! Era: '+curWs[sIdx].w); sIdx++; setTimeout(nextScr, 2000); }
+  }, 1000);
+}
+function checkScr() {
+  var i = document.getElementById('sIn'); if (!i) return;
+  if (i.value.trim().toUpperCase() === curWs[sIdx].w){
+    clearInterval(timerInt); addPts(secs); feedback(true,'¡Correcto! +'+secs+' pts'); sIdx++; setTimeout(nextScr, 1800);
+  } else { loseLive(); feedback(false,'Incorrecto'); }
+}
+
+// ============================================================
+// TYPING — IA generado
+// ============================================================
+function launchTyping(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('oraciones para escribir', t.title);
+  genTyping(t).then(function(sents) {
+    curSents = sents; tyIdx = 0;
+    body.innerHTML = scoreBar() + '<div id="tyA"></div>';
+    nextTy(body, t);
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Typing'); });
+}
+function nextTy(body, t) {
+  if (tyIdx >= curSents.length) { showGameComplete(body || document.getElementById('modalBody')); return; }
+  var s = curSents[tyIdx];
+  document.getElementById('tyA').innerHTML =
+    '<div class="typing-text">'+s+'</div>'+
+    '<p style="color:#64748b;font-size:.82rem;margin-bottom:8px">⌨️ Escribe exactamente lo que ves arriba</p>'+
+    '<textarea class="typing-area" id="tyIn" rows="2" placeholder="Comienza a escribir..." oninput="chkTy()"></textarea>'+
+    '<div class="progress-wrap"><div class="progress-track"><div class="progress-fill" id="tyP" style="width:0%"></div></div><div class="progress-label" id="tyL">0%</div></div>';
+}
+function chkTy() {
+  var i = document.getElementById('tyIn'); if (!i) return;
+  var target = curSents[tyIdx]; var v = i.value;
+  var pct = Math.min(100, Math.round(v.length / target.length * 100));
+  var p = document.getElementById('tyP'); var l = document.getElementById('tyL');
+  if (p) p.style.width = pct + '%'; if (l) l.textContent = pct + '%';
+  if (v === target){ addPts(25); feedback(true,'¡Perfecto! +25 pts'); tyIdx++; setTimeout(nextTy, 1800); }
+  else if (v.length > 0 && !target.startsWith(v)) i.style.color = 'var(--red)';
+  else i.style.color = '';
+}
+
+// ============================================================
+// TRUE/FALSE — IA generado
+// ============================================================
+function launchTF(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('oraciones verdadero/falso', t.title);
+  genTF(t).then(function(items) {
+    curTF = items; tfIdx = 0;
+    body.innerHTML = scoreBar() + '<div id="tfA"></div>';
+    nextTF(body, t);
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('True/False'); });
+}
+function nextTF(body, t) {
+  if (tfIdx >= curTF.length) { showGameComplete(body || document.getElementById('modalBody')); return; }
+  var item = curTF[tfIdx];
+  document.getElementById('tfA').innerHTML =
+    '<div class="tf-sentence">"'+item.s+'"</div>'+
+    '<div class="tf-btns">'+
+      '<button class="tf-btn tf-true" onclick="ansTF(true,'+item.a+',\''+item.e.replace(/'/g,'')+'\')" >✅ TRUE</button>'+
+      '<button class="tf-btn tf-false" onclick="ansTF(false,'+item.a+',\''+item.e.replace(/'/g,'')+'\')">❌ FALSE</button>'+
+    '</div>'+progBar(tfIdx, curTF.length);
+}
+function ansTF(chosen, correct, exp) {
+  if (chosen === correct){ addPts(10); feedback(true,'¡Correcto! '+exp); }
+  else { loseLive(); feedback(false,'Incorrecto. '+exp); }
+  tfIdx++;
+  setTimeout(function(){ nextTF(); }, 2000);
+}
+
+// ============================================================
+// WORD BUILDER — IA generado
+// ============================================================
+function launchWB(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('vocabulario para construir', t.title);
+  genWB(t).then(function(words) {
+    curWBWords = words; wbIdx = 0;
+    body.innerHTML = scoreBar() + '<div id="wbA"></div>';
+    nextWB(body, t);
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Word Builder'); });
+}
+function nextWB(body, t) {
+  if (wbIdx >= curWBWords.length) { showGameComplete(body || document.getElementById('modalBody')); return; }
+  wbTarget = curWBWords[wbIdx]; wbBuilt = '';
+  var ltrs = wbTarget.split('').sort(function(){ return Math.random() - .5; });
+  var bH = ltrs.map(function(l,i){ return '<button class="wbl" id="wbl'+i+'" onclick="addLetter(this,\''+l+'\')">'+l+'</button>'; }).join('');
+  document.getElementById('wbA').innerHTML =
+    '<p style="text-align:center;font-size:.85rem;color:#64748b;margin-bottom:8px">Construye la palabra:</p>'+
+    '<div class="wb-display" id="wbD">&nbsp;</div>'+
+    '<div class="wb-letters">'+bH+'</div>'+
+    '<button class="btn-check" style="background:#6b7280" onclick="nextWB()">↩ Borrar</button>';
+}
+function addLetter(btn, l) {
+  if (btn.disabled) return;
+  btn.disabled = true; btn.style.opacity = '.3';
+  wbBuilt += l;
+  var d = document.getElementById('wbD'); if (d) d.textContent = wbBuilt;
+  if (wbBuilt === wbTarget){ addPts(30); feedback(true,'¡Palabra correcta! +30 pts'); wbIdx++; setTimeout(nextWB, 1800); }
+  else if (!wbTarget.startsWith(wbBuilt)){ loseLive(); feedback(false,'Letra incorrecta, reiniciando...'); setTimeout(nextWB, 1000); }
+}
+
+// ============================================================
+// MEMORY — usa match del topic
+// ============================================================
+function launchMem(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('tarjetas de memoria', t.title);
+  genMatch(t).then(function(pairs) {
+    memFlipped = []; memDone = 0; memLocked = false;
+    var usePairs = pairs.slice(0,6);
+    var cards = [];
+    usePairs.forEach(function(p,i){ cards.push({id:i*2,v:p[0],pair:i}); cards.push({id:i*2+1,v:p[1],pair:i}); });
+    cards.sort(function(){ return Math.random() - .5; });
+    body.innerHTML = scoreBar() + '<p style="text-align:center;color:#64748b;font-size:.85rem;margin-bottom:12px">Encuentra todos los pares</p>'+
+      '<div class="mem-grid">'+cards.map(function(c){ return '<div class="mc" id="mc'+c.id+'" data-pair="'+c.pair+'" data-v="'+c.v+'" onclick="flipMC('+c.id+')">?</div>'; }).join('')+'</div>';
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Memory'); });
+}
+function flipMC(id) {
+  if (memLocked) return;
+  var el = document.getElementById('mc'+id);
+  if (!el || el.classList.contains('done') || memFlipped.find(function(f){ return f.id===id; })) return;
+  el.textContent = el.getAttribute('data-v'); el.classList.add('flip');
+  memFlipped.push({id:id,pair:parseInt(el.getAttribute('data-pair')),el:el});
+  if (memFlipped.length === 2){
+    memLocked = true;
+    setTimeout(function(){
+      var a = memFlipped[0], b = memFlipped[1];
+      if (a.pair === b.pair){
+        a.el.classList.add('done'); b.el.classList.add('done'); addPts(20); memDone++;
+        var tot = document.querySelectorAll('.mc').length / 2;
+        if (memDone === tot){ feedback(true,'¡Completaste el Memory!'); showGameComplete(document.getElementById('modalBody')); }
+        else feedback(true,'¡Par correcto! +20 pts');
+      } else {
+        a.el.classList.add('bad'); b.el.classList.add('bad');
+        setTimeout(function(){ a.el.classList.remove('flip','bad'); b.el.classList.remove('flip','bad'); a.el.textContent='?'; b.el.textContent='?'; }, 600);
+        loseLive();
+      }
+      memFlipped = []; memLocked = false;
+    }, 800);
+  }
+}
+
+// ============================================================
+// LISTEN & CHOOSE — IA generado
+// ============================================================
+function launchListen(body, t) {
+  body.innerHTML = scoreBar() + aiLoadingHTML('ejercicios de lectura y elección', t.title);
+  genListen(t).then(function(items) {
+    curLi = items; liIdx = 0;
+    body.innerHTML = scoreBar() + '<div id="liA"></div>';
+    nextLi(body, t);
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Listen & Choose'); });
+}
+function nextLi(body, t) {
+  if (liIdx >= curLi.length) { showGameComplete(body || document.getElementById('modalBody')); return; }
+  var item = curLi[liIdx];
+  document.getElementById('liA').innerHTML =
+    '<div class="listen-card"><span class="listen-ic">👂</span><div class="listen-txt">'+item.d+'</div></div>'+
+    '<div class="quiz-options">'+item.o.map(function(o,i){ return '<div class="quiz-opt" onclick="ansLi(this,'+i+','+item.a+')">'+o+'</div>'; }).join('')+'</div>'+
+    progBar(liIdx, curLi.length);
+}
+function ansLi(el, i, a) {
+  el.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(function(o){ o.style.pointerEvents = 'none'; });
+  if (i === a){ el.classList.add('correct'); addPts(15); feedback(true,'¡Correcto! +15 pts'); }
+  else { el.classList.add('wrong'); el.closest('.quiz-options').querySelectorAll('.quiz-opt')[a].classList.add('correct'); loseLive(); feedback(false,'Incorrecto.'); }
+  liIdx++;
+  setTimeout(function(){ nextLi(); }, 1800);
+}
+
+// ============================================================
+// CONVERSATION — IA generado
+// ============================================================
+function launchConv(body, t) {
+  convOrder = [];
+  body.innerHTML = scoreBar() + aiLoadingHTML('conversación para ordenar', t.title);
+  genConv(t).then(function(conv) {
+    var lines = shuffle(conv.lines.slice());
+    var origLines = conv.lines;
+    window._convOrig = origLines;
+    var srcH = lines.map(function(l,i){
+      var origI = origLines.indexOf(l);
+      return '<div class="conv-line" id="cl'+i+'" data-orig="'+origI+'" onclick="addConvLine(this,'+origI+',\''+l.replace(/'/g,'&#39;').replace(/"/g,'&quot;')+'\')">'+l+'</div>';
+    }).join('');
+    body.innerHTML = scoreBar()+
+      '<div style="background:linear-gradient(135deg,var(--blue-800),var(--blue-600));border-radius:12px;padding:14px;margin-bottom:14px;color:var(--white)">'+
+        '<strong>'+conv.title+'</strong><br><small style="opacity:.7">Ordena las frases de la conversación correctamente</small>'+
+      '</div>'+
+      '<div class="conv-target" id="cvT"><p style="color:#94a3b8;text-align:center;margin-top:30px">Las frases aparecerán aquí</p></div>'+
+      '<div class="conv-src" id="cvS">'+srcH+'</div>'+
+      '<button class="btn-check" onclick="checkConv('+origLines.length+',\''+btoa(encodeURIComponent(JSON.stringify(origLines)))+'\')">✓ Verificar Orden</button>';
+  }).catch(function(){ body.innerHTML = scoreBar() + errHTML('Conversación'); });
+}
+function addConvLine(el, origI, text) {
+  el.classList.add('used');
+  convOrder.push({text: text, origI: origI});
+  var t = document.getElementById('cvT');
+  if (convOrder.length === 1) t.innerHTML = '';
+  var d = document.createElement('div'); d.className = 'conv-placed';
+  d.innerHTML = '<div class="conv-n">'+convOrder.length+'</div>' + text;
+  t.appendChild(d);
+}
+function checkConv(total, enc) {
+  if (convOrder.length < total){ feedback(false,'Coloca todas las frases primero'); return; }
+  var ok = convOrder.every(function(item,i){ return item.origI === i; });
+  if (ok){ addPts(40); feedback(true,'¡Conversación perfecta! +40 pts'); doConfetti(60); showGameComplete(document.getElementById('modalBody')); }
+  else { loseLive(); feedback(false,'El orden no es correcto. Intenta de nuevo.'); convOrder = []; launchConv(document.getElementById('modalBody'), curGameTopic); }
+}
+
+function errHTML(name) {
+  return '<div style="text-align:center;padding:30px">'+
+    '<p style="font-size:2rem;margin-bottom:12px">⚠️</p>'+
+    '<p style="color:#64748b;margin-bottom:16px">No se pudo conectar con la IA para generar '+name+'.<br>Verifica tu conexión a internet.</p>'+
+    '<button class="btn-check" onclick="relaunchGame()">🔄 Intentar de nuevo</button>'+
+  '</div>';
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showLanding(){ show('screen-landing'); }
+function showTopics(){ renderTopics(TOPICS); renderCats(); updateProg(); show('screen-topics'); }
+function showTopicDetail(id){
+  curTopicId = id;
+  var t = getT(id);
+  document.getElementById('detailTopbarTitle').textContent = t.title;
+  document.getElementById('detailIcon').textContent = t.icon;
+  document.getElementById('detailTitle').textContent = t.title;
+  document.getElementById('detailDesc').textContent = t.desc;
+  document.getElementById('detailHero').style.background = t.color;
+  document.getElementById('tab-explanation').innerHTML = t.expl;
+  renderVideoTab(t);
+  renderGamesTab(t);
+  switchTab('explanation', document.querySelector('.tab-btn'));
+  show('screen-topic');
+}
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); });
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function getT(id){ for(var i=0;i<TOPICS.length;i++){ if(TOPICS[i].id===id) return TOPICS[i]; } return null; }
+
+// ============================================================
+// TOPICS RENDER
+// ============================================================
+function renderTopics(list){
+  var g = document.getElementById('topicsGrid'); g.innerHTML = '';
+  list.forEach(function(t,i){
+    var d = done[t.id];
+    var el = document.createElement('div'); el.className = 'topic-card';
+    el.style.animationDelay = (i*.04)+'s';
+    el.onclick = function(){ showTopicDetail(t.id); };
+    el.innerHTML = '<div class="card-banner" style="background:'+t.color+'">'+
+      '<span class="card-banner-icon">'+t.icon+'</span>'+
+      '<span class="card-banner-num">'+(t.id<10?'0'+t.id:t.id)+'</span>'+
+    '</div>'+
+    '<div class="card-body">'+
+      '<span class="card-cat">'+t.cat+'</span>'+
+      '<div class="card-title">'+t.title+'</div>'+
+      '<div class="card-desc">'+t.desc+'</div>'+
+      '<div class="card-footer">'+
+        '<div class="card-pills">'+
+          '<span class="pill pill-blue">'+t.level+'</span>'+
+          '<span class="pill pill-green">🤖 IA ∞</span>'+
+        '</div>'+
+        (d?'<span class="card-completed">✅</span>':'<span style="font-size:0.7rem;color:#94a3b8;font-weight:700">Pendiente</span>')+
+      '</div>'+
+    '</div>';
+    g.appendChild(el);
+  });
+}
+function renderCats(){
+  var cats = ['Todos']; var seen = {};
+  TOPICS.forEach(function(t){ if(!seen[t.cat]){ seen[t.cat]=1; cats.push(t.cat); } });
+  document.getElementById('catFilters').innerHTML = cats.map(function(c,i){
+    return '<button class="cat-btn'+(i===0?' active':'')+'" onclick="filterByCategory(this,\''+c+'\')">'+c+'</button>';
+  }).join('');
+}
+function filterByCategory(btn,cat){
+  document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderTopics(cat==='Todos'?TOPICS:TOPICS.filter(function(t){ return t.cat===cat; }));
+}
+function filterTopics(q){
+  var lq = q.toLowerCase();
+  renderTopics(TOPICS.filter(function(t){ return t.title.toLowerCase().includes(lq)||t.desc.toLowerCase().includes(lq); }));
+}
+function updateProg(){ document.getElementById('progressPill').textContent = Object.keys(done).length+' / 50 temas'; }
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  document.getElementById('tab-'+tab).classList.add('active');
+}
+
+// ============================================================
+// VIDEO TAB
+// ============================================================
+function renderVideoTab(t){
+  var el = document.getElementById('tab-video');
+  if(t.ytId && t.ytId.length > 5){
+    el.innerHTML = '<div class="topic-video-wrapper"><iframe src="https://www.youtube.com/embed/'+t.ytId+'" allowfullscreen></iframe></div>'+
+    '<div class="video-meta"><span class="video-tag">📺 YouTube</span><span class="video-tag">🎓 IPT Academy</span><span class="video-tag">'+t.level+'</span></div>'+
+    '<div class="expl-card" style="margin-top:20px"><h3>📌 Instrucciones</h3><p>1️⃣ Lee la <b>Explicación</b> primero<br>2️⃣ Mira el <b>Video</b> para reforzar<br>3️⃣ Practica con los <b>10 Juegos IA</b></p></div>';
+  } else {
+    el.innerHTML = '<div class="video-placeholder" onclick="promptTopicYt('+t.id+')">'+
+      '<div class="play-btn">▶</div>'+
+      '<h3>'+t.vid+'</h3>'+
+      '<p>Click para agregar el enlace de YouTube</p>'+
+    '</div>'+
+    '<div class="video-meta"><span class="video-tag">📺 YouTube</span><span class="video-tag">🎓 '+t.title+'</span></div>'+
+    '<div class="expl-card" style="margin-top:18px"><h3>💡 Cómo usar este recurso</h3><p>1️⃣ Lee la <b>Explicación</b><br>2️⃣ Agrega el <b>Video de YouTube</b> haciendo click arriba<br>3️⃣ Practica con los <b>10 Juegos IA</b> infinitos</p></div>';
+  }
+}
+function promptTopicYt(id){
+  var url = prompt('Pega el link de YouTube para este tema:');
+  if (!url) return;
+  var match = url.match(/(?:v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+  if (match){ var t = getT(id); t.ytId = match[1]; renderVideoTab(t); alert('¡Video agregado!'); }
+  else alert('Enlace inválido.');
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function shuffle(arr){ var a=arr.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
+
+function doConfetti(count){
+  var canvas = document.getElementById('confettiCanvas'); var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+  var pieces = []; var colors = ['#3b82f6','#60a5fa','#f59e0b','#10b981','#8b5cf6','#ffffff'];
+  for(var i=0;i<count;i++) pieces.push({x:Math.random()*canvas.width,y:-10,r:Math.random()*6+4,c:colors[Math.floor(Math.random()*colors.length)],sp:Math.random()*3+2,rot:Math.random()*360,rs:Math.random()*10-5,vx:Math.random()*4-2});
+  var fr=0;
+  (function draw(){ ctx.clearRect(0,0,canvas.width,canvas.height); pieces.forEach(function(p){ p.y+=p.sp; p.x+=p.vx; p.rot+=p.rs; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180); ctx.fillStyle=p.c; ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r); ctx.restore(); }); if(++fr<90) requestAnimationFrame(draw); else ctx.clearRect(0,0,canvas.width,canvas.height); })();
+}
+
+function createParticles(){
+  var c = document.getElementById('particles'); if(!c) return;
+  for(var i=0;i<25;i++){
+    var p = document.createElement('div'); p.className = 'particle';
+    p.style.cssText = 'left:'+Math.random()*100+'%;width:'+(Math.random()*5+2)+'px;height:'+(Math.random()*5+2)+'px;animation-duration:'+(Math.random()*8+5)+'s;animation-delay:'+(Math.random()*5)+'s;opacity:'+(Math.random()*0.5+0.1);
+    c.appendChild(p);
+  }
+}
+
+// INIT
+createParticles();
+document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ closeGame(); closeMascota(); } });
+document.getElementById('gameModal').addEventListener('click', function(e){ if(e.target===document.getElementById('gameModal')) closeGame(); });
+document.getElementById('mascotaOverlay').addEventListener('click', function(e){ if(e.target===document.getElementById('mascotaOverlay')) closeMascota(); });
+
+// Auto-show mascota on first visit
+setTimeout(function(){ openMascota(); }, 800);
+</script>
+</body>
+</html>
